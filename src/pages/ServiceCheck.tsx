@@ -6,6 +6,7 @@ import {
   RefreshCw,
   ShieldCheck,
   Activity,
+  MousePointerClick,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -138,7 +139,7 @@ function ServiceCard({ service }: { service: ServiceCheckService }) {
             {service.id}
           </Badge>
         </div>
-        <div className="max-w-xs">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <SummaryTile
             label={service.id === "voice" ? "Voice requests" : "Tool calls"}
             value={service.toolCalls}
@@ -147,6 +148,15 @@ function ServiceCard({ service }: { service: ServiceCheckService }) {
               : `Times users used the ${service.label} tool`}
             icon={<Activity size={14} />}
           />
+          {service.events.map((event) => (
+            <SummaryTile
+              key={event.eventName}
+              label={event.label}
+              value={event.total}
+              hint={`${event.hint ?? event.eventName} · ${event.sessions} session${event.sessions === 1 ? "" : "s"}`}
+              icon={<MousePointerClick size={14} />}
+            />
+          ))}
         </div>
       </CardHeader>
       <CardContent className="p-0">

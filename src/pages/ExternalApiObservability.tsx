@@ -73,6 +73,9 @@ const USE_CASE_LABELS: Record<string, string> = {
   sathi: "SATHI Seed",
   shc: "Soil Health Card",
   hasura: "Hasura",
+  agristack: "AgriStack",
+  khc: "KHC",
+  ffs: "FFS",
 };
 
 function formatUseCaseLabel(value: string): string {
