@@ -3444,8 +3444,18 @@ export interface ServiceCheckService {
   label: string;
   /** User requests to this service's tool (one request can make several API calls) */
   toolCalls: number;
+  /** Interaction counts such as AgriStack "Connect" taps (only for services that define them) */
+  events: ServiceCheckEvent[];
   totals: ServiceCheckCounts;
   apis: ServiceCheckApi[];
+}
+
+export interface ServiceCheckEvent {
+  eventName: string;
+  label: string;
+  hint?: string;
+  total: number;
+  sessions: number;
 }
 
 export interface ServiceCheckParams {
@@ -3497,6 +3507,15 @@ export const fetchServiceCheck = async (
     id: String(s.id || ""),
     label: String(s.label || s.id || ""),
     toolCalls: Number(s.toolCalls) || 0,
+    events: Array.isArray(s.events)
+      ? s.events.map((e: Record<string, unknown>) => ({
+          eventName: String(e.eventName || ""),
+          label: String(e.label || e.eventName || ""),
+          hint: e.hint ? String(e.hint) : undefined,
+          total: Number(e.total) || 0,
+          sessions: Number(e.sessions) || 0,
+        }))
+      : [],
     totals: toServiceCheckCounts(s.totals as Record<string, unknown>),
     apis: Array.isArray(s.apis)
       ? s.apis.map((a: Record<string, unknown>) => ({
